@@ -66,5 +66,13 @@ terraform destroy -var="logs_bucket_name=<SEU-BUCKET>"
 No AWS Academy Learner Lab basta rodar `bash scripts/lab.sh` (cria o bucket, faz init/validate/apply) e `bash scripts/lab.sh destroy`.
 
 ## Evidências
-- Resource Map da VPC: `evidencias/resource-map.png`
-- Bucket S3: `evidencias/s3-bucket.png`
+Execução real no AWS Academy Learner Lab (us-east-1), via CloudShell.
+
+### Resource Map da VPC
+![Resource Map](evidencias/resource-map.jpg)
+
+### Bucket S3 (state remoto `clc16/` + VPC Flow Logs `AWSLogs/`)
+![Bucket S3](evidencias/s3-bucket.jpg)
+
+### terraform apply
+![terraform apply](evidencias/terraform-apply.jpg)
