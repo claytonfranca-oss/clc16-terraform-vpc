@@ -17,7 +17,7 @@ if ! command -v terraform >/dev/null 2>&1; then
   python3 -m zipfile -e /tmp/tf.zip "$HOME/bin/"
   chmod +x "$HOME/bin/terraform"
 fi
-terraform version | head -1
+terraform version | sed -n 1p
 
 if [ -d "$HOME/clc16" ]; then
   git -C "$HOME/clc16" pull -q
