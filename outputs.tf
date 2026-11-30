@@ -25,5 +25,5 @@ output "nat_gateway_ids" {
 
 output "logs_bucket_name" {
   description = "Bucket S3 dos VPC Flow Logs"
-  value       = aws_s3_bucket.logs.bucket
+  value       = var.logs_bucket_name
 }

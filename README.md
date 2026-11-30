@@ -37,29 +37,33 @@ Atividade da disciplina **Cloud Infrastructure Automation** (MBA CLC & DevOps 16
 | NAT Gateway + Elastic IP | 2 (um por AZ, alta disponibilidade) |
 | Route tables | 1 pública + 2 privadas |
 | VPC Flow Logs → S3 | 1 |
-| Bucket S3 (SSE, versionamento, public access block) | 1 |
+| Bucket S3 (state remoto + Flow Logs; SSE, versionamento, public access block) | 1 |
 | Default Security Group sem regras | 1 |
 
 ## Boas práticas aplicadas
 - Código parametrizado com `variables.tf` e `count` (sem repetição por AZ)
 - `default_tags` no provider (Project, Owner, ManagedBy, Env)
 - Correções do Checkov vistas em aula: Flow Logs habilitado e Security Group default fechado
-- Bucket S3 com criptografia, versionamento e bloqueio de acesso público
-- Pipeline GitHub Actions para `apply` e análise com Checkov
+- State remoto no S3 (`backend.tf`), como no repositório da disciplina
+- Bucket S3 com criptografia, versionamento e bloqueio de acesso público (criado pelo `scripts/lab.sh`, pois o Learner Lab bloqueia a leitura de Object Lock que o provider faz)
+- Workflow GitHub Actions com Checkov em pull requests
+- Script `scripts/lab.sh` para rodar no terminal do AWS Academy Learner Lab (`bash scripts/lab.sh` e `bash scripts/lab.sh destroy`)
 
 ## Como executar
 ```bash
-terraform init
+terraform init -backend-config="bucket=<SEU-BUCKET>"
 terraform fmt -check
 terraform validate
-terraform plan
-terraform apply
+terraform plan  -var="logs_bucket_name=<SEU-BUCKET>"
+terraform apply -var="logs_bucket_name=<SEU-BUCKET>"
 ```
 
 Para remover tudo (evita custo dos NAT Gateways):
 ```bash
-terraform destroy
+terraform destroy -var="logs_bucket_name=<SEU-BUCKET>"
 ```
+
+No AWS Academy Learner Lab basta rodar `bash scripts/lab.sh` (cria o bucket, faz init/validate/apply) e `bash scripts/lab.sh destroy`.
 
 ## Evidências
 - Resource Map da VPC: `evidencias/resource-map.png`

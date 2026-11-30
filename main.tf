@@ -12,7 +12,7 @@ resource "aws_vpc" "clc_vpc" {
 
 ## Flow Logs da VPC enviados para o bucket S3 (correcao Checkov CKV2_AWS_11) ##
 resource "aws_flow_log" "vpc" {
-  log_destination      = aws_s3_bucket.logs.arn
+  log_destination      = "arn:aws:s3:::${var.logs_bucket_name}"
   log_destination_type = "s3"
   traffic_type         = "ALL"
   vpc_id               = aws_vpc.clc_vpc.id

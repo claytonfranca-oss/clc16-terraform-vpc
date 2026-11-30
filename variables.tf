@@ -45,3 +45,8 @@ variable "private_subnet_cidrs" {
   type        = list(string)
   default     = ["172.16.10.0/24", "172.16.20.0/24"]
 }
+
+variable "logs_bucket_name" {
+  description = "Bucket S3 (ja existente) que guarda o state e recebe os VPC Flow Logs"
+  type        = string
+}
